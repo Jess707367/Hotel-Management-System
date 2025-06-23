@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Upload Image - Sweet Luxury</title>
+    <style>
+        body {
+            background-color: #f9f5f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px;
+            color: #5a4329;
+        }
+        .upload-card {
+            max-width: 400px;
+            background-color: #fff9f0;
+            margin: auto;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(90, 67, 41, 0.15);
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 25px;
+            color: #a67c00;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        input[type="file"] {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #a67c00;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            color: #5a4329;
+        }
+        button {
+            background-color: #a67c00;
+            border: none;
+            padding: 12px 0;
+            width: 100%;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(166, 124, 0, 0.4);
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #855e00;
+        }
+        .message {
+            margin-top: 15px;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        .message.success {
+            background-color: #dff0d8;
+            color: #3c763d;
+            border: 1px solid #d0e9c6;
+        }
+        .message.error {
+            background-color: #f2dede;
+            color: #a94442;
+            border: 1px solid #ebcccc;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #a67c00;
+            font-weight: 600;
+        }
+        a:hover {
+            color: #855e00;
+        }
+    </style>
+</head>
+<body>
+    <div class="upload-card">
+        <h2>Upload Image</h2>
+
+        <form th:action="@{/upload}" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" required />
+            <button type="submit">Upload</button>
+        </form>
+
+        <div th:if="${message}" class="message success" th:text="${message}"></div>
+        <div th:if="${error}" class="message error" th:text="${error}"></div>
+
+        <a href="/gallery">View Gallery</a>
+    </div>
+</body>
+</html>

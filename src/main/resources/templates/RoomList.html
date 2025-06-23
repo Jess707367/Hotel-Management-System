@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Room List - Sweet Luxury</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #f4f4f4; /* light gray */
+            color: #3b3b3b; /* dark charcoal */
+            font-family: 'Palatino Linotype', 'Georgia', serif;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-radius: 14px;
+        }
+
+        .card-header, .card-footer {
+            background-color: #eaeaea;
+            color: #a37d28;
+            border-radius: 14px 14px 0 0;
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-align: center;
+            letter-spacing: 1px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .card-footer {
+            border-radius: 0 0 14px 14px;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: 'Palatino Linotype', serif;
+            color: #777;
+        }
+
+        h4 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #a37d28;
+        }
+
+        .table thead th {
+            background-color: #f0f0f0;
+            color: #6c4f1d;
+            font-weight: 600;
+            border-bottom: 2px solid #d1b77c;
+        }
+
+        .table tbody tr {
+            transition: background-color 0.3s ease;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8f6f1;
+            color: #333;
+        }
+
+        .btn-edit {
+            background-color: #d1b77c;
+            color: #fff;
+            font-weight: 600;
+            border-radius: 20px;
+            padding: 5px 14px;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 2px 5px rgba(209, 183, 124, 0.6);
+        }
+        .btn-edit:hover {
+            background-color: #bfa56d;
+            color: #fff;
+        }
+
+        .btn-delete {
+            background-color: #a94442;
+            color: #fff;
+            font-weight: 600;
+            border-radius: 20px;
+            padding: 5px 14px;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 2px 5px rgba(169, 68, 66, 0.5);
+        }
+        .btn-delete:hover {
+            background-color: #843534;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="card mx-auto" style="max-width: 1000px;">
+        <div class="card-header">
+            <h4>All Available Rooms</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-hover text-center align-middle">
+                <thead>
+                    <tr>
+                        <th>Room ID</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th>Available</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="room : ${rList}">
+                        <td th:text="${room.id}">1</td>
+                        <td th:text="${room.title}">Deluxe Room</td>
+                        <td th:text="${room.description}">Comfortable stay</td>
+                        <td th:text="${room.roomprice}">9000</td>
+                        <td th:text="${room.available} ? 'Yes' : 'No'">Yes</td>
+                        <td>
+                            <a th:href="@{'/room/edit?id=' + ${room.id}}" class="btn btn-edit btn-sm me-1">Edit</a>
+                            <a th:href="@{'/room/delete?id=' + ${room.id}}" class="btn btn-delete btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer">
+            &copy; 2025 Sweet Luxury Hotel Management
+        </div>
+    </div>
+</div>
+</body>
+</html>

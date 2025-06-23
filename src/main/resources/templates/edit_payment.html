@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Payment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f4f4; /* soft luxury gray */
+            color: #3b3b3b;
+            padding: 40px;
+        }
+        h2 {
+            text-align: center;
+            color: #a67c00; /* golden brown */
+            margin-bottom: 30px;
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #5c4826; /* dark warm gray-brown */
+        }
+        input[type="text"],
+        input[type="month"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: #fbfbfb;
+        }
+        button {
+            background-color: #d1b77c; /* light golden */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #bfa56d;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Edit Payment</h2>
+
+<form th:action="@{/payment/update}" th:object="${payment}" method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <label for="bookingId">Booking ID</label>
+    <input type="text" id="bookingId" th:field="*{bookingId}" required />
+
+    <label for="cardNumber">Card Number</label>
+    <input type="text" id="cardNumber" th:field="*{cardNumber}" required maxlength="16" />
+
+    <label for="cardHolderName">Card Holder Name</label>
+    <input type="text" id="cardHolderName" th:field="*{cardHolderName}" required />
+
+    <label for="expiryDate">Expiry Date</label>
+    <input type="month" id="expiryDate" th:field="*{expiryDate}" required />
+
+    <label for="cvv">CVV</label>
+    <input type="text" id="cvv" th:field="*{cvv}" maxlength="4" required />
+
+    <div style="text-align: center;">
+        <button type="submit">Update Payment</button>
+    </div>
+</form>
+
+</body>
+</html>

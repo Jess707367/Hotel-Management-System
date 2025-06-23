@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Page - Keto</title>
+  <!-- CSS -->
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <link rel="stylesheet" th:href="@{/css/responsive.css}" />
+  <link rel="icon" th:href="@{/images/fevicon.png}" type="image/gif" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+  />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" th:href="@{/}">
+          <img th:src="@{/images/logo.png}" alt="Keto Logo" height="40" />
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        < <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="room.html">Our Room</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="gallery.html">Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="blog.html">Blog</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact Us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Customer Page Banner -->
+  <section class="back_re py-4 bg-light">
+    <div class="container text-center">
+      <h2>Welcome to Our Customers</h2>
+    </div>
+  </section>
+
+  <!-- Customer Content -->
+  <section class="customer py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Left Text Content -->
+        <div class="col-md-6 px-5">
+          <h3>Why Our Customers Love Keto</h3>
+          <p>
+            We value each and every customer who trusts Keto to provide a
+            comfortable and memorable stay. Our priority is your satisfaction,
+            comfort, and wellness.
+          </p>
+          <p>
+            From easy bookings to 24/7 support, we make sure your experience is
+            seamless and enjoyable.
+          </p>
+          <a class="btn btn-danger mt-3" th:href="@{/contact}">Get in Touch</a>
+        </div>
+
+        <!-- Right Image -->
+        <div class="col-md-6 text-center">
+          <img
+            th:src="@{/images/happy.jpg}"
+            alt="Happy Customers"
+            class="img-fluid rounded"
+            style="max-height: 400px"
+          />
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="row mt-5 text-center">
+        <div class="col-md-4 mb-4">
+          <div class="card border-danger h-100">
+            <div class="card-body">
+              <i class="fa fa-headphones fa-3x mb-3 text-danger"></i>
+              <h5 class="card-title text-danger">24/7 Customer Support</h5>
+              <p class="card-text">
+                We’re here to assist you any time, day or night.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card border-danger h-100">
+            <div class="card-body">
+              <i class="fa fa-star fa-3x mb-3 text-danger"></i>
+              <h5 class="card-title text-danger">Exclusive Offers</h5>
+              <p class="card-text">
+                Enjoy special discounts and perks designed just for you.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card border-danger h-100">
+            <div class="card-body">
+              <i class="fa fa-calendar-check-o fa-3x mb-3 text-danger"></i>
+              <h5 class="card-title text-danger">Easy Booking</h5>
+              <p class="card-text">
+                Book your stay with just a few clicks through our website.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+      <p>
+        &copy; 2025 Keto. All Rights Reserved. Designed by
+        <a href="https://html.design/" class="text-white" target="_blank"
+          >Free Html Templates</a
+        >.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script th:src="@{/js/jquery.min.js}"></script>
+  <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

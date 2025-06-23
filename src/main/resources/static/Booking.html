@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Basic -->
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<!-- Mobile metas -->
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Site metas -->
+<title>Booking Form</title>
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="css/bootstrap.min.css" />
+<!-- Custom styles -->
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+<!-- Font Awesome -->
+<link rel="stylesheet"
+	href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css" />
+</head>
+
+<body class="main-layout">
+	<!-- Header -->
+	<header>
+		<div class="header">
+			<div class="container">
+				<div class="row">
+					<div class="col-xl-3 col-lg-3 col-md-3 col-sm-3 col logo_section">
+						<div class="full">
+							<div class="center-desk">
+								<div class="logo">
+									<a href="index.html"><img src="images/logo.png" alt="#" /></a>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl-9 col-lg-9 col-md-9 col-sm-9">
+						<nav class="navigation navbar navbar-expand-md navbar-dark">
+							<button class="navbar-toggler" type="button"
+								data-toggle="collapse" data-target="#navbarsExample04"
+								aria-controls="navbarsExample04" aria-expanded="false"
+								aria-label="Toggle navigation">
+								<span class="navbar-toggler-icon"></span>
+							</button>
+							<div class="collapse navbar-collapse" id="navbarsExample04">
+								<ul class="navbar-nav mr-auto">
+									<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+									<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+									<li class="nav-item dropdown"><a
+										class="nav-link dropdown-toggle" href="#" id="roomDropdown"
+										role="button" data-toggle="dropdown" aria-haspopup="true"
+										aria-expanded="false"> Room </a>
+										<div class="dropdown-menu" aria-labelledby="roomDropdown">
+											<a class="dropdown-item" href="/room/add">Add Room</a> <a
+												class="dropdown-item" href="room.html">Our Room</a>
+											<!-- if room.html is a static page -->
+										</div></li>
+									<li class="nav-item"><a class="nav-link"
+										href="gallery.html">Gallery</a></li>
+									<li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+									<li class="nav-item dropdown"><a
+										class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+										data-toggle="dropdown">More</a>
+										<ul class="dropdown-menu">
+											<li><a class="dropdown-item" href="/booking">Booking
+													Form</a></li>
+											<li><a class="dropdown-item" href="/booking/list">Booking
+													List</a></li>
+											<li><a class="dropdown-item" href="/login">Login</a></li>
+
+										</ul></li>
+
+									</li>
+									<li class="nav-item active"><a class="nav-link"
+										href="contact.html">Contact Us</a></li>
+								</ul>
+							</div>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Page Title -->
+	<div class="back_re">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="title">
+						<h2>Booking Form</h2>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Booking Form -->
+	<div class="contact py-5" style="background-color: #ffffff;">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-8">
+					<div class="card shadow-lg border-0 rounded-4"
+						style="background-color: #1a1a1a; color: white;">
+						<div class="card-body p-5">
+							<h3 class="text-center mb-4" style="color: #ff4c4c;">Get in
+								Touch</h3>
+							<form action="/booking" method="post">
+								<div class="mb-3">
+									<label for="name" class="form-label">Name</label> <input
+										type="text" name="Name" id="name"
+										class="form-control rounded-pill px-4 py-2"
+										placeholder="Enter your name" required
+										style="background-color: #333; color: white; border: 1px solid #ff4c4c;" />
+								</div>
+
+								<div class="mb-3">
+									<label for="email" class="form-label">Email</label> <input
+										type="email" name="Email" id="email"
+										class="form-control rounded-pill px-4 py-2"
+										placeholder="Enter your email" required
+										style="background-color: #333; color: white; border: 1px solid #ff4c4c;" />
+								</div>
+
+								<div class="mb-3">
+									<label for="phone" class="form-label">Phone Number</label> <input
+										type="tel" name="Phone" id="phone"
+										class="form-control rounded-pill px-4 py-2"
+										placeholder="Enter your phone number" required
+										style="background-color: #333; color: white; border: 1px solid #ff4c4c;" />
+								</div>
+
+								<div class="mb-3">
+									<label for="message" class="form-label">Message</label>
+									<textarea name="Message" id="message"
+										class="form-control rounded-4 px-4 py-3" rows="5"
+										placeholder="Type your message here..." required
+										style="background-color: #333; color: white; border: 1px solid #ff4c4c;"></textarea>
+								</div>
+
+								<div class="text-center mt-4">
+									<button type="submit" class="btn px-5 py-2 rounded-pill"
+										style="background-color: #ff4c4c; color: white; border: none;">
+										Send Message</button>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Footer -->
+	<footer>
+		<div class="footer">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-4">
+						<h3>Contact US</h3>
+						<ul class="conta">
+							<li><i class="fa fa-map-marker" aria-hidden="true"></i>
+								Address</li>
+							<li><i class="fa fa-mobile" aria-hidden="true"></i> +01
+								1234569540</li>
+							<li><i class="fa fa-envelope" aria-hidden="true"></i><a
+								href="#"> demo@gmail.com</a></li>
+						</ul>
+					</div>
+					<div class="col-md-4">
+						<h3>Menu Link</h3>
+						<ul class="link_menu">
+							<li><a href="#">Home</a></li>
+							<li><a href="about.html"> About</a></li>
+							<li><a href="room.html">Our Room</a></li>
+							<li><a href="gallery.html">Gallery</a></li>
+							<li><a href="blog.html">Blog</a></li>
+							<li class="active"><a href="contact.html">Contact Us</a></li>
+						</ul>
+					</div>
+					<div class="col-md-4">
+						<h3>Newsletter</h3>
+						<form class="bottom_form">
+							<input class="enter" placeholder="Enter your email" type="text" />
+							<button class="sub_btn">subscribe</button>
+						</form>
+						<ul class="social_icon">
+							<li><a href="#"><i class="fa fa-facebook"
+									aria-hidden="true"></i></a></li>
+							<li><a href="#"><i class="fa fa-twitter"
+									aria-hidden="true"></i></a></li>
+							<li><a href="#"><i class="fa fa-linkedin"
+									aria-hidden="true"></i></a></li>
+							<li><a href="#"><i class="fa fa-youtube-play"
+									aria-hidden="true"></i></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="copyright">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-10 offset-md-1">
+							<p>
+								© 2019 All Rights Reserved. Design by <a
+									href="https://html.design/"> Free Html Templates</a><br />
+								<br /> Distributed by <a href="https://themewagon.com/"
+									target="_blank">ThemeWagon</a>
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<!-- JavaScript -->
+	<script src="js/jquery.min.js"></script>
+	<script src="js/bootstrap.bundle.min.js"></script>
+	<script src="js/jquery-3.0.0.min.js"></script>
+	<script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+	<script src="js/custom.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Payment Form</title>
+
+  <!-- Bootstrap & site CSS -->
+  <link rel="stylesheet" href="/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css" />
+
+  <style>
+    body {
+      background-color: white;
+      color: #000;
+      font-family: Arial, sans-serif;
+    }
+    .payment-form {
+      max-width: 600px;
+      margin: 40px auto 80px;
+      padding: 30px 40px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+    .payment-form h2 {
+      color: #ff4c4c;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .payment-form label {
+      color: black;
+    }
+    .payment-form input {
+      background-color: #f0f0f0;
+      border: 1px solid #ff4c4c;
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      width: 100%;
+      transition: border-color 0.3s ease;
+    }
+    .payment-form input:focus {
+      border-color: #ff1a1a;
+      outline: none;
+      box-shadow: 0 0 8px #ff4c4c;
+      background-color: #fff;
+    }
+    .payment-form button {
+      background-color: #ff4c4c;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 45px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .payment-form button:hover {
+      background-color: #e04343;
+    }
+  </style>
+</head>
+<body class="main-layout">
+
+<!-- Header -->
+<header>
+  <div class="header">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col logo_section">
+          <div class="center-desk">
+            <div class="logo">
+              <a href="/"><img src="/images/logo.png" alt="Keto Logo" /></a>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <nav class="navigation navbar navbar-expand-md navbar-dark">
+            <button class="navbar-toggler" type="button" data-toggle="collapse"
+              data-target="#navbarsExample04" aria-controls="navbarsExample04"
+              aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarsExample04">
+              <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="/room">Our room</a></li>
+                <li class="nav-item"><a class="nav-link" href="/gallery">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="/booking">Booking</a></li>
+                <li class="nav-item active"><a class="nav-link" href="/payment">Payment</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Payment Form -->
+<section class="payment-form">
+  <h2>Payment Form</h2>
+  <form th:action="@{/payment/save}" method="post" th:object="${payment}">
+    <input type="hidden" th:field="*{bookingId}" />
+
+    <div class="mb-3">
+      <label>Card Number</label>
+      <input type="text" th:field="*{cardNumber}" placeholder="Enter 16-digit card number" required maxlength="16" />
+    </div>
+
+    <div class="mb-3">
+      <label>Card Holder Name</label>
+      <input type="text" th:field="*{cardHolderName}" placeholder="Enter card holder name" required />
+    </div>
+
+    <div class="mb-3">
+      <label>Expiry Date</label>
+      <input type="month" th:field="*{expiryDate}" required />
+    </div>
+
+    <div class="mb-3">
+      <label>CVV</label>
+      <input type="password" th:field="*{cvv}" placeholder="CVV" required maxlength="4" />
+    </div>
+
+    <div class="text-center mt-4">
+      <button type="submit">Pay Now</button>
+    </div>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h3>Contact Us</h3>
+          <ul class="conta">
+            <li><i class="fa fa-map-marker"></i> Address</li>
+            <li><i class="fa fa-mobile"></i> +01 1234569540</li>
+            <li><i class="fa fa-envelope"></i> demo@gmail.com</li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3>Menu Link</h3>
+          <ul class="link_menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/room">Our Room</a></li>
+            <li><a href="/gallery">Gallery</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/booking">Booking</a></li>
+            <li><a href="/payment">Payment</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3>Newsletter</h3>
+          <form class="bottom_form">
+            <input class="enter" placeholder="Enter your email" type="text" />
+            <button class="sub_btn">Subscribe</button>
+          </form>
+          <ul class="social_icon">
+            <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+            <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+            <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+            <li><a href="#"><i class="fa fa-youtube-play"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <div class="container">
+        <p>© 2019 All Rights Reserved. Design by <a href="https://html.design/">Free Html Templates</a><br />
+          Distributed by <a href="https://themewagon.com/" target="_blank">ThemeWagon</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="/js/jquery.min.js"></script>
+<script src="/js/bootstrap.bundle.min.js"></script>
+<script src="/js/jquery-3.0.0.min.js"></script>
+<script src="/js/jquery.mCustomScrollbar.concat.min.js"></script>
+<script src="/js/custom.js"></script>
+
+</body>
+</html>

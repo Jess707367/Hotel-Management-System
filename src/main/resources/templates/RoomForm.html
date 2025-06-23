@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Room – Keto</title>
+  <link rel="stylesheet" href="/css/bootstrap.min.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f9f9f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header, footer {
+      background-color: #fff;
+      border-bottom: 1px solid #eee;
+      padding: 15px 30px;
+    }
+
+    header img {
+      height: 50px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: #333;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #ff1a1a;
+    }
+
+    .form-section {
+      max-width: 650px;
+      margin: 60px auto;
+      background-color: #ffffff;
+      border: 1px solid #ddd;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .form-section h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #d00000;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: #fff;
+      appearance: none;
+    }
+
+    select.form-control {
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%22292%22%20height%3D%22292%22%20viewBox%3D%220%200%20292%20292%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069c0-3-1-6-4-8-5-4-11-4-16%200L146%20182%2025%2061c-5-4-11-4-16%200-3%202-4%205-4%208s1%206%204%208l132%20132c3%202%206%203%208%203s6-1%208-3l132-132c3-2%204-5%204-8z%22/%3E%3C/svg%3E"),
+        linear-gradient(to bottom, #ffffff 0%,#f9f9f9 100%);
+      background-repeat: no-repeat, repeat;
+      background-position: right 0.7em top 50%, 0 0;
+      background-size: 0.65em auto, 100%;
+    }
+
+    .btn-submit {
+      background-color: #ff1a1a;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+      display: block;
+      margin: 25px auto 0 auto;
+      font-size: 16px;
+    }
+
+    .btn-submit:hover {
+      background-color: #cc0000;
+    }
+
+    footer {
+      border-top: 1px solid #eee;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <img src="/images/logo.png" alt="Keto Logo">
+      <nav>
+        <a href="/">Home</a>
+        <a href="/room-form.html" style="color:#ff1a1a;">Our Room</a>
+        <a href="/gallery.html">Gallery</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Add Room Form -->
+  <section class="form-section">
+    <h2>Add Room Details</h2>
+    <form action="/room/add" method="post">
+
+      <div class="form-group">
+        <label for="title">Room Title</label>
+        <select id="title" name="title" class="form-control" required>
+          <option value="" disabled selected>Select Room Title</option>
+          <option value="Single">Single</option>
+          <option value="Double">Double</option>
+          <option value="Deluxe">Deluxe</option>
+          <option value="Suite">Suite</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Room Description</label>
+        <select id="description" name="description" class="form-control" required>
+          <option value="" disabled selected>Select Description</option>
+          <option value="Cozy">Cozy</option>
+          <option value="Spacious">Spacious</option>
+          <option value="Modern">Modern</option>
+          <option value="Luxury">Luxury</option>
+          <option value="Economy">Economy</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="roomprice">Room Price</label>
+        <input type="number" id="roomprice" name="roomprice" class="form-control" placeholder="Enter room price" required />
+      </div>
+
+      <div class="form-group">
+        <label for="available">Availability</label>
+        <select id="available" name="available" class="form-control" required>
+          <option value="" disabled selected>Select Availability</option>
+          <option value="true">Yes</option>
+          <option value="false">No</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-submit">Add Room</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Keto Hotel. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
