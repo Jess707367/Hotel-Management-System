@@ -13,7 +13,7 @@ import java.util.Optional;
 @Service
 public class BookingServiceImpl implements BookingService {
 
-	@Autowired
+    @Autowired
     private BookingRepository bookingRepository;
 
     @Override
@@ -34,11 +34,14 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public Booking updateBooking(Booking booking) {
+        if (!bookingRepository.existsById(booking.getId())) {
+            throw new RuntimeException("Booking not found with id " + booking.getId());
+        }
         return bookingRepository.save(booking); // save() works for both save and update
     }
+
     @Override
-    public void deleteBookingById(Long id) {
+    public void deleteBooking(long id) {
         bookingRepository.deleteById(id);
     }
-
 }

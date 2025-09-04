@@ -90,17 +90,17 @@ h4 {
 						</tr>
 					</thead>
 					<tbody>
-						<tr th:each="booking : ${bList}">
-							<td th:text="${booking.roomId}">101</td>
-							<td th:text="${booking.customerId}">C123</td>
-							<td th:text="${booking.checkIn}">2025-06-10</td>
-							<td th:text="${booking.checkOut}">2025-06-15</td>
-							<td>
-								<a th:href="@{'/booking_edit?id=' + ${booking.id}}" class="btn btn-edit btn-sm me-1">Edit</a>
-								<a th:href="@{'/booking_delete?id=' + ${booking.id}}" class="btn btn-delete btn-sm">Delete</a>
-							</td>
-						</tr>
-					</tbody>
+    <tr th:each="booking : ${bList}">
+        <td th:text="${booking.roomId}">101</td>
+        <td th:text="${booking.customerId}">C123</td>
+        <td th:text="${booking.checkIn}">2025-06-10</td>
+        <td th:text="${booking.checkOut}">2025-06-15</td>
+        <td>
+            <a th:href="@{'/booking/edit/' + ${booking.id}}" class="btn btn-edit btn-sm me-1">Edit</a>
+            <a th:href="@{'/booking/delete/' + ${booking.id}}" class="btn btn-delete btn-sm">Delete</a>
+        </td>
+    </tr>
+</tbody>
 				</table>
 			</div>
 			<div class="card-footer">&copy; 2025 Sweet Luxury Hotel Management</div>
